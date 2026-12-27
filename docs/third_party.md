@@ -1,0 +1,3 @@
+# 第三方资料
+
+三个时钟系数表来自 biolearn，原许可证保存在 third_party/biolearn_LICENSE。原始GEO数据和平台注释由各原作者提供，请引用GEO编号及原研究。Hallmark基因集使用MSigDB_Hallmark_2020的Enrichr公开接口，引用Liberzon等（2015）。仓库不重新分发大矩阵和受试者级临床表。第三方数据的使用条款独立于本仓库代码。
