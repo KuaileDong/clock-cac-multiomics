@@ -1,0 +1,14 @@
+file,url,bytes,sha256
+GSE56045_series_matrix.txt.gz,https://ftp.ncbi.nlm.nih.gov/geo/series/GSE56nnn/GSE56045/matrix/GSE56045_series_matrix.txt.gz,408795679,f90a75f813308ae7cdaec9054b72ee97202002092467095374803c2ff1daf15c
+GSE56046_series_matrix.txt.gz,https://ftp.ncbi.nlm.nih.gov/geo/series/GSE56nnn/GSE56046/matrix/GSE56046_series_matrix.txt.gz,69341,4f76770971f0ea7b21af7f0d526ea414c503817e32467f06ff7e4c88a5ee73ad
+GSE56046_methylome_normalized.txt.gz,https://ftp.ncbi.nlm.nih.gov/geo/series/GSE56nnn/GSE56046/suppl/GSE56046_methylome_normalized.txt.gz,4767511671,15879abd302b251ae01a251dde89228339edfaad110089b28ff7f8ced853cae3
+GSE56581_series_matrix.txt.gz,https://ftp.ncbi.nlm.nih.gov/geo/series/GSE56nnn/GSE56581/matrix/GSE56581_series_matrix.txt.gz,18616,eab3dafa758ac155c706bffc041ea20c9a4be8d13dd5c09108c505253ad497a4
+GSE220622_series_matrix.txt.gz,https://ftp.ncbi.nlm.nih.gov/geo/series/GSE220nnn/GSE220622/matrix/GSE220622_series_matrix.txt.gz,21704,c86c8725c9139d1e0cb35c648229f866d37f44fe14300845b31c33a4f02d0dcd
+GSE220622_processed_M-value.tsv.gz,https://ftp.ncbi.nlm.nih.gov/geo/series/GSE220nnn/GSE220622/suppl/GSE220622_processed_M-value.tsv.gz,685402355,43acda5a91dc08d723eb1ff729979a3be0c4f1dd24c4ac9870ea5609abcaabfa
+GSE221615_normalizedCounts.tsv.gz,https://ftp.ncbi.nlm.nih.gov/geo/series/GSE221nnn/GSE221615/suppl/GSE221615_normalizedCounts.tsv.gz,40498142,bec16b16828650f465183eefd44133269c26c40dd1ba43ade4fec0e4ae93c393
+GSE193140_series_matrix.txt.gz,https://ftp.ncbi.nlm.nih.gov/geo/series/GSE193nnn/GSE193140/matrix/GSE193140_series_matrix.txt.gz,7088,d178c11a5cb9f6800c1a363c13ea520ff73ad6720649cf3a1cfb3f4f142ff776
+GSE193140_atac_counts_qval_0.05.txt.gz,https://ftp.ncbi.nlm.nih.gov/geo/series/GSE193nnn/GSE193140/suppl/GSE193140_atac_counts_qval_0.05.txt.gz,10314693,3523bebd942f94d8ec0afc49b5f135a43c62b7dcc4547d9868e6452862c0e857
+GSE193141_rna_counts_011622.csv.gz,https://ftp.ncbi.nlm.nih.gov/geo/series/GSE193nnn/GSE193141/suppl/GSE193141_rna_counts_011622.csv.gz,6980235,a1573015c55175b688e77cc686dd0264ef7ec89e5b1a8e1115535ec9945617a4
+GPL10558.annot.gz,https://ftp.ncbi.nlm.nih.gov/geo/platforms/GPL10nnn/GPL10558/annot/GPL10558.annot.gz,7290886,c914fdbe1130906ce3b9c97f5a75280591c89c617c168fb687c641f683e76b45
+Hallmark_2020.gmt,https://maayanlab.cloud/Enrichr/geneSetLibrary?mode=text&libraryName=MSigDB_Hallmark_2020,44235,4275592957a1587652092bb398cf77216fde5b8daa2aedaa0e016f7d10bbdb81
+hg19ToHg38.over.chain.gz,https://hgdownload.soe.ucsc.edu/goldenPath/hg19/liftOver/hg19ToHg38.over.chain.gz,225277,3830230bea2d5850e61b088edb25ec667eeb08df555a53ec3ac25c2a3542302d
