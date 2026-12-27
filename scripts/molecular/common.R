@@ -1,0 +1,23 @@
+library(data.table);library(limma);setDTthreads(3);set.seed(731)
+d='data/processed/molecular/';o='results/molecular/';fig='figures/molecular/'
+m=fread(paste0(d,'dev.csv'));pos=m$cac>0
+stopifnot(nrow(m)==943,sum(pos)==669)
+m$grp=factor(m$racegendersite);m$age0=m$age-60
+covar=model.matrix(~age0+I(age0^2)+grp,m)
+design=function(i)cbind(covar[i,],trait=if(all(pos[i]))log1p(m$cac[i]) else as.integer(pos[i]))
+ids=list(Presence=seq_len(nrow(m)),Burden=which(pos))
+rna=function(){
+ a=fread(paste0(d,'rna.tsv'),header=TRUE);stopifnot(all(names(a)[-1]==as.character(m$donor_id)))
+ x=as.matrix(a[,-1]);rownames(x)=a[[1]];x[is.finite(rowSums(x))&matrixStats::rowSds(x)>1e-6,]
+}
+fitblock=function(x,i){
+ X=design(i);f=lmFit(x[,i],X)
+ data.table(id=rownames(x),beta=f$coefficients[,ncol(X)],se0=f$stdev.unscaled[,ncol(X)],s=f$sigma,df=f$df.residual,avg=f$Amean)
+}
+mod=function(a){
+ b=squeezeVar(a$s^2,a$df,robust=TRUE)
+ a[,se:=se0*sqrt(b$var.post)]
+ a[,t:=beta/se];a[,p:=2*pt(-abs(t),pmin(df+b$df.prior,sum(df)))];a[,FDR:=p.adjust(p,'BH')]
+ a[,.(id,avg,beta,se,t,p,FDR)]
+}
+write=function(x,n)fwrite(x,paste0(o,n,'.csv'))

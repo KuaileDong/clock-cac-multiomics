@@ -1,0 +1,15 @@
+source('scripts/molecular/common.R');library(WGCNA)
+x=rna();x=x[order(matrixStats::rowMads(x),decreasing=T)[1:3000],]
+v=qr.resid(qr(covar),t(x))
+s=pickSoftThreshold(v,powerVector=c(2:10,12,14,16,18),networkType='signed')
+write(s$fitIndices,'softpower')
+power=ifelse(is.na(s$powerEstimate),8,s$powerEstimate)
+net=blockwiseModules(v,power=power,TOMType='signed',networkType='signed',mergeCutHeight=.25,minModuleSize=35,randomSeed=731,verbose=1)
+me=net$MEs[,names(net$MEs)!='MEgrey',drop=F]
+saveRDS(list(net=net,power=power),paste0(o,'net.rds'))
+w=cor(v,me);write(data.table(gene=colnames(v),module=net$colors,kME=w[cbind(1:nrow(w),match(paste0('ME',net$colors),colnames(w)))]),'membership')
+r=rbindlist(lapply(names(ids),function(n){
+ i=ids[[n]];X=design(i);A=qr.resid(qr(covar[i,]),as.matrix(me[i,,drop=F]));B=qr.resid(qr(covar[i,]),X[,ncol(X)]);b=drop(cor(A,B));df=length(i)-ncol(X)
+ data.table(module=names(me),task=n,r=b,p=2*pt(-abs(b)*sqrt(df/(1-b*b)),df))
+}))
+r[,FDR:=p.adjust(p,'BH')];write(r,'module_traits')
